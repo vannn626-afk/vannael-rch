@@ -2358,3 +2358,642 @@ tr:last-child td { border-bottom: 0; }
     transform: none;
   }
 }
+
+
+/* ==========================================================================
+   V3 ADDITIONS: ADMIN CHANNEL, QUICK NAV, REDEEM PAGE, SHOP PAGE, ADMIN TABS
+   ========================================================================== */
+.nav-link {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-channel-link {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.nav-channel-link:hover {
+  background: rgba(22, 163, 74, 0.1);
+  color: #166534;
+}
+
+.btn-channel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.btn-channel-pill:hover {
+  background: #16a34a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.channel-ring {
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.32);
+}
+
+.mobile-page-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-page-btn.active {
+  background: rgba(28, 22, 20, 0.08);
+  color: var(--ink);
+}
+
+.mobile-channel-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #15803d;
+}
+
+.nav-badge,
+.tab-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Quick Nav Pills inside Welcome Card */
+.quick-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.q-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(28, 22, 20, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.q-pill:hover {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.q-pill.active {
+  background: var(--dark-pill);
+  color: #fffaf5;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(27, 22, 21, 0.5);
+}
+
+.quota-breakdown {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+
+/* Admin Channel Promo Banner */
+.channel-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 251, 246, 0.86);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+
+.channel-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.channel-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.channel-svg-box {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.channel-banner-left strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.channel-banner-left span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.channel-cta-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.app-page {
+  animation: viewFadeIn 0.3s var(--ease-out) both;
+}
+
+/* ==========================================================================
+   REDEEM PAGE
+   ========================================================================== */
+.redeem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.redeem-card {
+  padding: 26px;
+}
+
+.card-desc {
+  margin: -8px 0 20px;
+  font-size: 13.8px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.code-input {
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.redeem-tips {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(28, 22, 20, 0.08);
+  display: grid;
+  gap: 10px;
+}
+
+.tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.tip-row svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.inline-link {
+  color: #15803d;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   SHOP PAGE
+   ========================================================================== */
+.shop-header-card {
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.shop-header-card h2 {
+  margin: 10px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.shop-header-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-2);
+  max-width: 560px;
+}
+
+.shop-trust-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shop-trust-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pkg-card {
+  position: relative;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--glass-bg-strong);
+}
+
+.pkg-card.featured {
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 20px 44px -16px rgba(200, 75, 49, 0.34), inset 0 1px 0 #ffffff;
+}
+
+.pkg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.pkg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pkg-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pkg-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(28, 22, 20, 0.08);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pkg-card.featured .pkg-badge {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.pkg-tokens {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 12px 0 4px;
+}
+
+.pkg-tokens strong {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pkg-tokens span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.pkg-price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.pkg-desc {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.orders-history-card {
+  padding: 24px 26px;
+}
+
+/* Checkout Modal Extras */
+.order-summary-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(28, 22, 20, 0.055);
+  margin-bottom: 16px;
+}
+
+.order-summary-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.order-summary-box span {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.order-summary-price {
+  font-size: 18px !important;
+  color: var(--accent);
+}
+
+.plain-input,
+.readonly-input,
+#bonusInput {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(28, 22, 20, 0.13);
+  background: #ffffff;
+  font-size: 15px;
+  outline: none;
+}
+
+.plain-input:focus,
+#bonusInput:focus {
+  border-color: var(--ink);
+}
+
+.readonly-input {
+  background: rgba(28, 22, 20, 0.06);
+  color: var(--ink-2);
+  font-weight: 700;
+}
+
+.order-id-box {
+  text-align: center;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px dashed rgba(22, 163, 74, 0.45);
+  margin-bottom: 18px;
+}
+
+.order-id-box span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #15803d;
+}
+
+.order-id-box strong {
+  display: block;
+  margin: 6px 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.order-id-box small {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.btn-wa {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -8px rgba(21, 128, 61, 0.55);
+}
+
+.btn-wa:hover {
+  background: linear-gradient(180deg, #16a34a 0%, #166534 100%);
+  transform: translateY(-2px);
+}
+
+.pill.pending {
+  background: rgba(217, 119, 6, 0.15);
+  color: #b45309;
+}
+
+/* ==========================================================================
+   ADMIN TABS & REDEEM CREATOR
+   ========================================================================== */
+.admin-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.highlight-tile {
+  border-color: rgba(200, 75, 49, 0.25);
+  background: rgba(255, 245, 240, 0.85);
+}
+
+.highlight-tile strong {
+  color: var(--accent);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(28, 22, 20, 0.09);
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(28, 22, 20, 0.11);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.admin-tab.active {
+  background: var(--dark-pill);
+  color: #fffaf5;
+  border-color: transparent;
+}
+
+.admin-redeem-form {
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(28, 22, 20, 0.08);
+}
+
+.redeem-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.expiry-presets {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.expiry-presets button {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(28, 22, 20, 0.12);
+  background: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.expiry-presets button:hover {
+  background: var(--dark-pill);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.code-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(28, 22, 20, 0.07);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.tbl-btn.approve {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.tbl-btn.approve:hover {
+  background: #15803d;
+}
+
+.footer-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #15803d;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  .redeem-grid,
+  .shop-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .channel-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .channel-cta-chip {
+    width: 100%;
+    justify-content: center;
+  }
+  .redeem-card,
+  .shop-header-card,
+  .orders-history-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .redeem-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
