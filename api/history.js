@@ -1,0 +1,3 @@
+import {sql} from '@vercel/postgres';
+import {ensure,method,currentUser} from '../lib/_lib.js';
+export default async function handler(req,res){if(!method(req,res,['GET'])||!await ensure(req,res))return;const u=await currentUser(req);if(!u)return res.status(401).json({error:'Silakan login.'});const r=await sql`SELECT id,url,emoji,status,api_message,created_at FROM rch_reactions WHERE user_id=${u.id} ORDER BY id DESC LIMIT 50`;res.json({items:r.rows});}
