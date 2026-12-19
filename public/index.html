@@ -3,73 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f4fa">
+  <meta name="theme-color" content="#f3d6b8">
   <meta name="description" content="Vannael RCH — Kirim reaction WhatsApp Channel secara simpel, cepat, aman, dan siap pakai.">
   <title>Vannael RCH — React up to Ribuan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,400;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/bg-sunset.jpg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <!-- Ambient Luminous Glass Canvas -->
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-    <svg class="glass-ribbons" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMaxYMid slice">
-      <defs>
-        <linearGradient id="rib1" x1="920" y1="-40" x2="1460" y2="820" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-          <stop offset="35%" stop-color="#dfe4f2" stop-opacity="0.62"/>
-          <stop offset="70%" stop-color="#ffffff" stop-opacity="0.88"/>
-          <stop offset="100%" stop-color="#cdd4e8" stop-opacity="0.45"/>
-        </linearGradient>
-        <linearGradient id="rib2" x1="780" y1="220" x2="1500" y2="680" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78"/>
-          <stop offset="50%" stop-color="#d4dbec" stop-opacity="0.46"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
-        </linearGradient>
-        <linearGradient id="ribStroke" x1="800" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-          <stop offset="50%" stop-color="#b8c1d9" stop-opacity="0.5"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
-        </linearGradient>
-        <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur stdDeviation="16" result="blur"/>
-          <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-        </filter>
-      </defs>
-      <!-- Sweeping Translucent 3D Ribbon 1 -->
-      <path class="ribbon-path ribbon-a"
-        d="M1130 -120 C910 110, 910 470, 1140 730 C1260 865, 1440 940, 1580 960 L1650 860 C1450 820, 1295 740, 1190 615 C1015 410, 1020 120, 1245 -110 Z"
-        fill="url(#rib1)" stroke="url(#ribStroke)" stroke-width="1.5"/>
-      <!-- Sweeping Translucent 3D Ribbon 2 -->
-      <path class="ribbon-path ribbon-b"
-        d="M1560 280 C1230 245, 920 390, 740 660 C650 795, 620 910, 610 1010 L755 1030 C768 920, 815 790, 915 660 C1070 460, 1300 375, 1580 410 Z"
-        fill="url(#rib2)" stroke="url(#ribStroke)" stroke-width="1.5"/>
-      <!-- Fine Specular Glass Arc -->
-      <path class="ribbon-path ribbon-c"
-        d="M1480 -20 C1230 140, 1020 340, 890 600 C835 710, 800 840, 790 950"
-        stroke="url(#ribStroke)" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
-      <!-- Specular Glint -->
-      <ellipse cx="1115" cy="540" rx="140" ry="26" transform="rotate(-24 1115 540)" fill="#ffffff" opacity="0.58" filter="url(#softGlow)"/>
-    </svg>
+  <!-- Lightweight Hardware-Accelerated Sunset Photo Background (Zero-Lag) -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-photo"></div>
+    <div class="bg-scrim"></div>
   </div>
 
-  <!-- Floating Frosted-Glass Pill Navbar -->
+  <!-- Floating Warm Frosted-Glass Pill Navbar -->
   <div class="nav-wrap">
     <header class="navbar" id="navbar">
       <a class="brand" href="#beranda" id="brandLink" aria-label="Vannael RCH Beranda">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 1.5C12.5 7.4 16.6 11.5 22.5 12C16.6 12.5 12.5 16.6 12 22.5C11.5 16.6 7.4 12.5 1.5 12C7.4 11.5 11.5 7.4 12 1.5Z"/>
           </svg>
         </span>
         <span class="brand-name">VANNAEL <span class="brand-sub">RCH</span></span>
       </a>
 
-      <!-- Desktop Navigation (Landing / Guest) -->
+      <!-- Desktop Navigation (Guest) -->
       <nav class="nav-links" id="guestNav" aria-label="Navigasi utama">
         <a href="#beranda" class="nav-link active" data-nav="beranda">Beranda</a>
         <a href="#fitur" class="nav-link" data-nav="fitur">Fitur</a>
@@ -107,8 +69,8 @@
         </div>
 
         <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Buka menu" aria-expanded="false">
-          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          <svg class="icon-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="icon-menu" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </header>
@@ -129,7 +91,7 @@
       <div class="mobile-drawer-links hidden" id="mobileAppLinks">
         <div class="mobile-user-banner">
           <span class="user-avatar" id="mobileAvatar">U</span>
-          <div>
+          <div class="mobile-user-meta">
             <strong id="mobileUsername">user</strong>
             <small id="mobileRole">Member</small>
           </div>
@@ -150,27 +112,27 @@
        BOOT LOADING SKELETON (While checking /api/me session)
        ========================================================= -->
   <div class="shell boot-skeleton" id="bootSkeleton" aria-busy="true" aria-label="Memuat aplikasi">
-    <div class="skel-hero">
-      <div class="skel skel-pill" style="width:136px;height:30px"></div>
-      <div class="skel skel-line" style="width:min(420px,82%);height:68px;margin-top:22px"></div>
-      <div class="skel skel-line" style="width:min(520px,92%);height:68px;margin-top:14px"></div>
-      <div class="skel skel-line" style="width:min(340px,70%);height:20px;margin-top:24px"></div>
-      <div class="skel-row" style="margin-top:30px">
-        <div class="skel skel-pill" style="width:180px;height:52px"></div>
-        <div class="skel skel-pill" style="width:155px;height:52px"></div>
+    <div class="glass-card skel-hero-card">
+      <div class="skel skel-pill" style="width:130px;height:28px"></div>
+      <div class="skel" style="width:min(380px,82%);height:54px;margin-top:20px"></div>
+      <div class="skel" style="width:min(460px,92%);height:54px;margin-top:12px"></div>
+      <div class="skel" style="width:min(300px,70%);height:18px;margin-top:20px"></div>
+      <div class="skel-row" style="margin-top:26px">
+        <div class="skel skel-pill" style="width:170px;height:48px"></div>
+        <div class="skel skel-pill" style="width:140px;height:48px"></div>
       </div>
-      <div class="skel-cards">
-        <div class="skel skel-card"></div>
-        <div class="skel skel-card"></div>
-        <div class="skel skel-card"></div>
-        <div class="skel skel-card"></div>
-      </div>
+    </div>
+    <div class="skel-cards">
+      <div class="skel skel-card"></div>
+      <div class="skel skel-card"></div>
+      <div class="skel skel-card"></div>
+      <div class="skel skel-card"></div>
     </div>
   </div>
 
   <main class="shell">
     <!-- =========================================================
-         VIEW 1: LANDING PAGE (Reference-Matched Glass Aesthetic)
+         VIEW 1: LANDING PAGE
          ========================================================= -->
     <div id="landingView" class="view hidden">
       <!-- HERO -->
@@ -181,17 +143,17 @@
             <span class="eyebrow-line" aria-hidden="true"></span>
           </div>
 
-          <h1 class="hero-title reveal" style="--d:70ms">
+          <h1 class="hero-title reveal" style="--d:60ms">
             <span class="hero-solid">React</span>
             <span class="hero-italic-row"><em class="hero-muted">up to</em> <em class="hero-bold">Ribuan</em></span>
           </h1>
 
-          <p class="hero-subtitle reveal" style="--d:130ms">
+          <p class="hero-subtitle reveal" style="--d:110ms">
             RCH simpel, cepat, dan siap pakai.<br>
             Untuk semua kebutuhanmu.
           </p>
 
-          <div class="hero-cta reveal" style="--d:190ms">
+          <div class="hero-cta reveal" style="--d:160ms">
             <button class="btn-pill btn-dark btn-lg" id="heroStartBtn" type="button">
               <span>Mulai Sekarang</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -205,11 +167,11 @@
           </div>
         </div>
 
-        <!-- 4 Frosted Glass Feature Cards -->
+        <!-- 4 Warm Frosted Glass Feature Cards -->
         <div class="feature-strip">
-          <article class="glass-card feature-card reveal" style="--d:220ms">
+          <article class="glass-card feature-card reveal" style="--d:180ms">
             <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"/></svg>
             </div>
             <div>
               <h3>Proses Cepat</h3>
@@ -217,9 +179,9 @@
             </div>
           </article>
 
-          <article class="glass-card feature-card reveal" style="--d:280ms">
+          <article class="glass-card feature-card reveal" style="--d:230ms">
             <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
             </div>
             <div>
               <h3>Aman &amp; Terpercaya</h3>
@@ -227,9 +189,9 @@
             </div>
           </article>
 
-          <article class="glass-card feature-card reveal" style="--d:340ms">
+          <article class="glass-card feature-card reveal" style="--d:280ms">
             <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
             </div>
             <div>
               <h3>Siap Pakai</h3>
@@ -237,9 +199,9 @@
             </div>
           </article>
 
-          <article class="glass-card feature-card reveal" style="--d:400ms">
+          <article class="glass-card feature-card reveal" style="--d:330ms">
             <div class="feature-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
             </div>
             <div>
               <h3>Gratis</h3>
@@ -255,14 +217,14 @@
 
       <!-- FITUR / CARA KERJA -->
       <section class="landing-section" id="fitur">
-        <div class="section-intro reveal">
+        <div class="section-intro glass-pill-intro reveal">
           <span class="eyebrow-pill">CARA KERJA</span>
           <h2>Tiga langkah singkat,<br>langsung beres.</h2>
           <p>Alur kerja dibuat ringkas agar kamu bisa mengirim reaction WhatsApp Channel dari HP maupun desktop tanpa hambatan.</p>
         </div>
 
         <div class="steps-grid">
-          <article class="glass-card step-card reveal" style="--d:60ms">
+          <article class="glass-card step-card reveal" style="--d:50ms">
             <div class="step-top">
               <span class="step-num">01</span>
               <span class="step-icon-box" aria-hidden="true">
@@ -273,7 +235,7 @@
             <p>Salin link postingan WhatsApp Channel yang memiliki ID angka di akhir URL, lalu tempel langsung dengan satu klik.</p>
           </article>
 
-          <article class="glass-card step-card reveal" style="--d:130ms">
+          <article class="glass-card step-card reveal" style="--d:110ms">
             <div class="step-top">
               <span class="step-num">02</span>
               <span class="step-icon-box" aria-hidden="true">
@@ -284,7 +246,7 @@
             <p>Gunakan pilihan emoji cepat yang paling sering dipakai atau masukkan emoji kustom sesuai gaya kontenmu.</p>
           </article>
 
-          <article class="glass-card step-card reveal" style="--d:200ms">
+          <article class="glass-card step-card reveal" style="--d:170ms">
             <div class="step-top">
               <span class="step-num">03</span>
               <span class="step-icon-box" aria-hidden="true">
@@ -299,13 +261,13 @@
 
       <!-- KEUNGGULAN BENTO -->
       <section class="landing-section" id="keunggulan">
-        <div class="section-intro reveal">
+        <div class="section-intro glass-pill-intro reveal">
           <span class="eyebrow-pill">KEUNGGULAN</span>
           <h2>Dirancang rapi,<br>andal di setiap perangkat.</h2>
         </div>
 
         <div class="bento-grid">
-          <article class="glass-card bento-card bento-wide reveal" style="--d:60ms">
+          <article class="glass-card bento-card bento-wide reveal" style="--d:50ms">
             <div class="bento-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
@@ -313,7 +275,7 @@
             <p>Autentikasi menggunakan cookie HttpOnly terenkripsi dan API key sepenuhnya diproses di sisi server—tidak pernah terekspos ke browser pengguna.</p>
           </article>
 
-          <article class="glass-card bento-card reveal" style="--d:120ms">
+          <article class="glass-card bento-card reveal" style="--d:100ms">
             <div class="bento-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
             </div>
@@ -321,7 +283,7 @@
             <p>Kuota hanya terpotong saat request berhasil. Gagal? Kuotamu tetap utuh.</p>
           </article>
 
-          <article class="glass-card bento-card reveal" style="--d:180ms">
+          <article class="glass-card bento-card reveal" style="--d:150ms">
             <div class="bento-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
@@ -329,25 +291,25 @@
             <p>Lacak hingga 50 aktivitas pengiriman terakhir lengkap dengan status sukses atau gagal.</p>
           </article>
 
-          <article class="glass-card bento-card bento-wide reveal" style="--d:240ms">
+          <article class="glass-card bento-card bento-wide reveal" style="--d:200ms">
             <div class="bento-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
             <h3>Nyaman di Mobile &amp; Desktop</h3>
-            <p>Tata letak responsif dengan tombol yang pas di ibu jari saat dibuka lewat ponsel, dan ruang kerja luas saat diakses di layar laptop atau monitor.</p>
+            <p>Tata letak presisi tanpa kepotong di layar HP, dan ruang kerja luas saat diakses dari laptop atau monitor.</p>
           </article>
         </div>
       </section>
 
       <!-- FAQ -->
       <section class="landing-section" id="faq">
-        <div class="section-intro reveal">
+        <div class="section-intro glass-pill-intro reveal">
           <span class="eyebrow-pill">FAQ</span>
           <h2>Pertanyaan yang sering ditanyakan.</h2>
         </div>
 
         <div class="faq-list">
-          <div class="glass-card faq-item reveal" style="--d:60ms">
+          <div class="glass-card faq-item reveal" style="--d:50ms">
             <button class="faq-trigger" type="button" aria-expanded="false">
               <span>Format link WhatsApp Channel seperti apa yang didukung?</span>
               <span class="faq-plus" aria-hidden="true">
@@ -359,7 +321,7 @@
             </div>
           </div>
 
-          <div class="glass-card faq-item reveal" style="--d:110ms">
+          <div class="glass-card faq-item reveal" style="--d:90ms">
             <button class="faq-trigger" type="button" aria-expanded="false">
               <span>Berapa kuota harian yang didapat akun baru?</span>
               <span class="faq-plus" aria-hidden="true">
@@ -371,7 +333,7 @@
             </div>
           </div>
 
-          <div class="glass-card faq-item reveal" style="--d:160ms">
+          <div class="glass-card faq-item reveal" style="--d:130ms">
             <button class="faq-trigger" type="button" aria-expanded="false">
               <span>Apakah bisa memakai emoji di luar pilihan cepat?</span>
               <span class="faq-plus" aria-hidden="true">
@@ -383,7 +345,7 @@
             </div>
           </div>
 
-          <div class="glass-card faq-item reveal" style="--d:210ms">
+          <div class="glass-card faq-item reveal" style="--d:170ms">
             <button class="faq-trigger" type="button" aria-expanded="false">
               <span>Apakah perlu memasukkan API key sendiri?</span>
               <span class="faq-plus" aria-hidden="true">
@@ -426,7 +388,7 @@
 
         <div class="auth-grid">
           <!-- Left Editorial Column -->
-          <div class="auth-editorial">
+          <div class="glass-card auth-editorial">
             <div class="eyebrow-row">
               <span class="eyebrow-pill">AKSES WORKSPACE</span>
               <span class="eyebrow-line"></span>
@@ -489,7 +451,7 @@
                   </button>
                 </div>
 
-                <!-- Password Strength Meter (shown in Register mode) -->
+                <!-- Password Strength Meter (Register mode) -->
                 <div class="pw-strength hidden" id="pwStrength">
                   <div class="pw-bars">
                     <span></span><span></span><span></span><span></span>
@@ -523,8 +485,8 @@
     <section id="appView" class="view app-view hidden" aria-label="Workspace Vannael RCH">
       <!-- Welcome + Quota Row -->
       <div class="welcome-bar" id="workspaceTop">
-        <div class="welcome-copy">
-          <div class="eyebrow-row">
+        <div class="glass-card welcome-copy">
+          <div class="eyebrow-row compact">
             <span class="eyebrow-pill">WORKSPACE · REACT CHANNEL</span>
             <span class="role-badge" id="userRoleBadge">MEMBER</span>
           </div>
@@ -567,13 +529,13 @@
                 <label for="postUrl">URL Postingan WhatsApp Channel</label>
                 <span class="url-status hidden" id="urlStatus"></span>
               </div>
-              <div class="input-wrap has-trailing">
+              <div class="input-wrap has-paste">
                 <span class="input-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 </span>
                 <input id="postUrl" name="url" type="url" placeholder="https://whatsapp.com/channel/.../123" required autocomplete="off">
                 <button class="input-action-btn" id="pasteUrlBtn" type="button" title="Tempel dari clipboard">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span>Tempel</span>
                 </button>
               </div>
@@ -717,7 +679,7 @@
   </main>
 
   <footer class="shell site-footer">
-    <div class="footer-inner">
+    <div class="footer-inner glass-card">
       <span class="footer-brand">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5C12.5 7.4 16.6 11.5 22.5 12C16.6 12.5 12.5 16.6 12 22.5C11.5 16.6 7.4 12.5 1.5 12C7.4 11.5 11.5 7.4 12 1.5Z"/></svg>
         VANNAEL RCH
