@@ -1,0 +1,2 @@
+import {ensure,method,currentUser,quota} from '../lib/_lib.js';
+export default async function handler(req,res){if(!method(req,res,['GET'])||!await ensure(req,res))return;const u=await currentUser(req);if(!u)return res.status(401).json({error:'Silakan login.'});res.json({user:{username:u.username,role:u.role,quota:quota(u)}});}
