@@ -2892,3 +2892,53 @@ footer{color:rgba(245,244,240,.68)}
   .mobile-drawer { max-width:100%; }
   .navbar { min-height:64px; }
 }
+
+/* === FIX LATAR PUTIH (tema gelap) === */
+:root{color-scheme:dark}
+.navbar,.navbar.scrolled,.mobile-drawer,.modal-card{background:rgba(18,18,18,.92)!important;color:#f4f3f0}
+.status-pill,.btn-icon-pill,.mobile-toggle,.btn-outline,.btn-ghost-link,.btn-ghost-sm,.eyebrow-pill,.glass-pill-intro,.back-pill,.input-wrap input,.input-action-btn,.emoji-grid button,.emoji-custom-input,.history-emoji,.copy-mini,.stat-tile,.table-wrap,.tbl-btn,.preset-row button,#limitInput,.q-pill,.channel-banner,.highlight-tile,.admin-tab,.admin-redeem-form,.expiry-presets button{background:rgba(255,255,255,.07)!important;color:#f4f3f0!important;border-color:rgba(255,255,255,.18)!important}
+th{background:#242424!important;color:#d0cfca!important}
+td{color:#f4f3f0}
+.stat-tile *{color:#f4f3f0!important}
+input::placeholder,textarea::placeholder{color:#8f8e89}
+.btn-icon-pill:hover,.btn-outline:hover:not(:disabled),.btn-ghost-link:hover,.btn-ghost-sm:hover,.back-pill:hover,.emoji-grid button:hover,.copy-mini:hover,.q-pill:hover,.input-wrap input:focus{background:rgba(255,255,255,.16)!important}
+/* tombol utama & pilihan aktif: latar terang, teks gelap */
+.btn-dark,.btn-dark *,.admin-tab.active,.q-pill.active,.emoji-grid button.selected,.role-badge.admin,.user-avatar,.faq-item.open .faq-plus,.input-action-btn:hover,.tbl-btn:hover,.preset-row button:hover,.expiry-presets button:hover{color:#141414!important}
+.admin-tab.active,.q-pill.active,.emoji-grid button.selected,.role-badge.admin,.user-avatar,.faq-item.open .faq-plus,.input-action-btn:hover,.tbl-btn:hover,.preset-row button:hover,.expiry-presets button:hover{background:#f1f0eb!important}
+.segmented-slider{background:rgba(255,255,255,.16)!important}
+.segmented-slider~*,.segmented-slider+*{color:#f4f3f0!important}
+
+/* === ANIMASI MUNCUL + KETIK === */
+.reveal{opacity:1;transform:none;transition:none}
+.fx-wait{opacity:0!important}
+.fx-in{animation:fxin .9s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--fx-d,0ms)}
+@keyframes fxin{from{opacity:0;translate:0 34px}}
+.tw-w{display:inline-block;white-space:nowrap}
+.tw-c{opacity:0;position:relative}
+.tw-c.on{opacity:1}
+.tw-c.caret::after{content:"";position:absolute;right:-3px;top:.1em;bottom:.1em;width:2px;background:currentColor}
+.modal-card input{width:100%;background:rgba(255,255,255,.07)!important;color:#f4f3f0;border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:12px 14px;font:inherit}
+
+/* === LIQUID GLASS === */
+.glass-card,.navbar{
+ background-color:rgba(20,22,24,.26)!important;
+ background-image:
+  radial-gradient(260px circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.17),transparent 70%),
+  linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.10))!important;
+ -webkit-backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
+ backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
+ border:1px solid rgba(255,255,255,.16)!important;
+ box-shadow:
+  inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.55),
+  inset -1.5px -1.5px 1px -0.5px rgba(255,255,255,.28),
+  inset 0 0 22px rgba(255,255,255,.09),
+  0 18px 44px rgba(0,0,0,.38)!important;
+}
+.modal-card{-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);background:rgba(18,18,20,.72)!important}
+.stat-tile,.admin-tab:not(.active),.q-pill:not(.active),.btn-outline,.btn-ghost-sm,.status-pill,.input-wrap input,.emoji-grid button:not(.selected){
+ box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.2),inset 0 0 12px rgba(255,255,255,.06)!important}
+.btn-dark,.admin-tab.active{box-shadow:inset 0 -3px 8px rgba(0,0,0,.18),inset 0 2px 2px #fff,0 8px 24px rgba(255,255,255,.16)!important}
+.glass-card,.btn-dark,.btn-outline{transition:scale .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.btn-dark:active,.btn-outline:active{scale:.95}
+/* bias kaca di navbar (Chrome) */
+html.lg-refract .navbar{backdrop-filter:url(#lg-bias) blur(5px) saturate(190%)}
