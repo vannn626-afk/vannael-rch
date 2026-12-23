@@ -2945,4 +2945,5 @@ html.lg-refract .navbar{backdrop-filter:url(#lg-bias) blur(5px) saturate(190%)}
 
 /* === BACKGROUND STABIL: tinggi tetap walau address bar muncul/hilang === */
 html{background:#171717}
+body{background:transparent!important}
 .bg-stage{top:0;left:0;right:0;bottom:auto;height:100vh;height:100lvh}
