@@ -19,7 +19,7 @@ async function proxy(req,res){
     if(!r.status) return res.status(502).json({error:r.error || 'Gagal mengambil media.'});
     const media = String(path || '').split('.').reduce((v,k) => v && Object.hasOwn(v,k) ? v[k] : undefined, r.data);
     if(typeof media !== 'string' || !media.startsWith(STREAM)) return res.status(404).json({error:'Media tidak ditemukan, ambil ulang linknya.'});
-    up = await fetch(media,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',Referer:'https://www.omdown.site/id'}});
+    up = await fetch(media,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',Referer:'https://www.omdown.site/id',...(r.session ? {Cookie:r.session} : {})}});
     if(up.ok && up.body) break;
     why = up.status + ' ' + (await up.text().catch(() => '')).slice(0,160);
     up = null;
