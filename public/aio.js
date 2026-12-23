@@ -4,7 +4,7 @@
   if (!form) return;
   const PLATFORMS = ['Auto','TikTok','Douyin','PineDrama','Kuaishou','SnackVideo','RedNote','YouTube','Instagram','X','Facebook','Threads','Bluesky','Reddit','CapCut','Snapchat','Twitch','Bilibili','Dailymotion','Lahelu','Spotify','SoundCloud','Apple Music','Pinterest','DeviantArt','Pixiv','MangaDex','Imgur'];
   const input = $('#aioUrl'), chips = $('#aioChips'), out = $('#aioResult'), btn = $('#aioSubmit');
-  let platform = 'Auto', items = [], filter = 'Semua';
+  let query = {}, platform = 'Auto', items = [], filter = 'Semua';
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
   const CATS = {
@@ -114,7 +114,7 @@
           const info = ['label','quality','resolution','format','ext','extension','type','mime','size','filesize']
             .map(k => parent?.[k]).filter(x => typeof x === 'string' || typeof x === 'number');
           const name = [...new Set(info.map(String))].join(' · ') || path.filter(p => isNaN(p)).slice(-2).join(' ') || 'Media';
-          found.set(v, { url: v, name, kind: kind(name + ' ' + path.join(' '), v), thumb: /thumb|cover|poster|preview/i.test(key) });
+          found.set(v, { url: v, path: path.join('.'), name, kind: kind(name + ' ' + path.join(' '), v), thumb: /thumb|cover|poster|preview/i.test(key) });
         } else if (/^(title|caption|description)$/i.test(key)) meta.title ||= v;
         else if (/^(author|username|uploader|nickname|artist)$/i.test(key)) meta.author ||= v;
       } else if (v && typeof v === 'object') {
@@ -136,14 +136,17 @@
       copy.type = 'button';
       copy.onclick = async () => { try { await navigator.clipboard.writeText(i.url); copy.textContent = 'Tersalin'; } catch { copy.textContent = 'Gagal'; } };
       const get = el('a', 'aio-mini solid', 'Unduh');
-      get.href = i.url; get.target = '_blank'; get.rel = 'noopener noreferrer'; get.download = '';
-      row.append(info, copy, get);
+      const locked = i.url.startsWith('https://www.omdown.site/api/media/stream');
+      get.href = locked ? '/api/aio?' + new URLSearchParams({ src: query.url, platform: query.platform, path: i.path }) : i.url;
+      get.target = '_blank'; get.rel = 'noopener noreferrer'; get.download = '';
+      row.append(info, ...(locked ? [get] : [copy, get]));
       box.append(row);
     });
   }
   function render(res) {
     const { list, meta } = collect(res.data, input.value.trim());
     items = list; filter = 'Semua';
+    query = { url: input.value.trim(), platform: res.platform };
     out.textContent = '';
     const card = el('section', 'glass-card aio-card');
     if (meta.thumb) { const img = el('img', 'aio-thumb'); img.src = meta.thumb; img.alt = ''; img.referrerPolicy = 'no-referrer'; img.onerror = () => img.remove(); card.append(img); }
