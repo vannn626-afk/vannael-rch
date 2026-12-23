@@ -17,16 +17,15 @@ export default async function handler(req,res){
   }
   return res.json({ok:true});
  }
- const [a,b,c,d,e]=await Promise.all([
+ const [a,b,c,d]=await Promise.all([
   sql`SELECT COUNT(*)::int n FROM rch_users WHERE role='user'`,
   sql`SELECT COUNT(*)::int n FROM rch_reactions WHERE status='success'`,
   sql`SELECT COUNT(*)::int n FROM rch_reactions WHERE status='success' AND created_at::date=CURRENT_DATE`,
-  sql`SELECT COUNT(*)::int n FROM rch_orders WHERE status='pending'`,
   sql`SELECT COUNT(*)::int n FROM rch_redeem_codes WHERE active=TRUE AND used_count < max_uses AND (expires_at IS NULL OR expires_at > NOW())`
  ]);
  const rows=await sql`SELECT id,username,role,daily_limit,used_today,usage_day,bonus_tokens,disabled,created_at FROM rch_users ORDER BY id DESC LIMIT 200`;
  res.json({
-  stats:{users:a.rows[0].n,reactions:b.rows[0].n,today:c.rows[0].n,pendingOrders:d.rows[0].n,activeCodes:e.rows[0].n},
+  stats:{users:a.rows[0].n,reactions:b.rows[0].n,today:c.rows[0].n,activeCodes:d.rows[0].n},
   usersList:rows.rows.map(x=>({...x,quota:quota(x)}))
  });
 }
