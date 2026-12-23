@@ -1,31 +1,36 @@
 # Vannael RCH — Vercel Edition
 
+Vannael RCH keeps its existing account, database, quota, redeem and admin system while using the same Reze MD React Channel provider flow as the Vannael4u WhatsApp bot.
+
 ## Features
-- Register/login.
+- Register and login.
 - Standard users: 5 successful reactions per day.
-- Admin: unlimited.
-- Quota decrements only after API success.
-- User history and admin controls.
-- Built-in RCH API fallback copied from the same mechanism as the migrated bot; no RCH API key field is required.
-- API key remains server-side.
-- Animated, responsive minimalist interface.
+- Admin: unlimited reactions.
+- Quota is deducted only after the provider confirms success.
+- User reaction history.
+- Admin user management and redeem-code management.
+- Multiple emoji reactions supported.
+- No shop or purchase flow.
+- Provider credential stays on the server and is never sent to the browser.
 
 ## Deploy to Vercel
-1. Upload this folder to a Git repository and import it into Vercel (or deploy with Vercel CLI).
-2. Add a Postgres database integration in Vercel (Neon/Vercel Postgres compatible), then make sure `POSTGRES_URL` is available to the deployment.
-3. Add environment variables:
-   - `JWT_SECRET` — random secret, minimum 32 characters.
+1. Upload this folder to a Git repository and import it into Vercel.
+2. Connect Neon/Vercel Postgres and ensure `POSTGRES_URL` is available.
+3. Set these environment variables:
+   - `JWT_SECRET` — random secret, at least 32 characters.
    - `ADMIN_USERNAME` — first admin username.
-   - `ADMIN_PASSWORD` — first admin password (8+ chars recommended).
-4. Deploy. No `RCH_API_KEY` is required; the server uses the built-in fallback from the bot.
-5. Open the deployment URL and register a normal account.
+   - `ADMIN_PASSWORD` — first admin password.
+4. Deploy and open the Vercel URL.
 
 ## Local
-`npm install`
-`npx vercel dev`
+```bash
+npm install
+npx vercel dev
+```
 
-## Important
-- API endpoint and query format match the migrated bot: GET `/api/whatsapp/reactch?url=...&reaction=...&apikey=...`.
-- Built-in provider credential is copied from the supplied bot source. Provider may rotate/revoke it or change service behavior; no code can guarantee the provider remains online.
-- A Postgres database is required for persistent users, quota and history on Vercel. Serverless filesystem storage is not persistent.
-- Admin is provisioned from ENV during API initialization. Keep `ADMIN_PASSWORD` private.
+## RCH provider
+The website uses the same provider endpoint and server-side fallback credential as the migrated Vannael4u bot:
+
+`https://api.izzxd.my.id/api/whatsapp/reactch`
+
+The external provider must remain online and accept the credential for real reactions to succeed. Local syntax checks cannot guarantee third-party uptime.
