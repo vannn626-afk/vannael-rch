@@ -156,6 +156,7 @@
 
     $('#pageWorkspace').classList.toggle('hidden', page !== 'workspace');
     $('#pageRedeem').classList.toggle('hidden', page !== 'redeem');
+    $('#pageAio').classList.toggle('hidden', page !== 'aio');
     $('#pageAdmin').classList.toggle('hidden', page !== 'admin');
 
     $$('[data-page]').forEach((el) => {
