@@ -503,6 +503,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               <span>React</span>
             </button>
+            <button type="button" class="q-pill" data-page="aio">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+              <span>AIO</span>
+            </button>
             <button type="button" class="q-pill" data-page="redeem">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
               <span>Redeem</span>
@@ -653,6 +657,38 @@
       <!-- =======================================================
            SUB-PAGE B: REDEEM KODE (User)
            ======================================================= -->
+      <div id="pageAio" class="app-page hidden">
+        <header class="aio-hero"><h2>VannaelAIO</h2><p class="aio-sub">Satu link, semua format.</p></header>
+        <div class="aio-widgets">
+          <div class="glass-card"><b>27</b><span>Platform</span></div>
+          <div class="glass-card"><b>Gratis</b><span>Tanpa potong token</span></div>
+          <div class="glass-card wide hidden" id="aioStat"><b id="aioTotal"></b><span>Total unduhan di server Omdown</span></div>
+        </div>
+        <section class="glass-card aio-card">
+          <form id="aioForm">
+            <div class="aio-detect"><i></i><span id="aioDetect">Tempel link untuk mulai</span></div>
+            <div class="aio-input">
+              <input id="aioUrl" type="url" placeholder="https://..." aria-label="Link media" required />
+              <button type="button" id="aioPaste" class="aio-mini">Tempel</button>
+            </div>
+            <button type="submit" id="aioSubmit" class="aio-go">Ambil Media</button>
+          </form>
+        </section>
+        <div id="aioResult" aria-live="polite"></div>
+        <section class="glass-card aio-card">
+          <h3>Pilih platform</h3>
+          <div class="aio-tabs" id="aioCats"></div>
+          <div id="aioChips" class="aio-grid"></div>
+        </section>
+        <section class="glass-card aio-card hidden" id="aioHist">
+          <h3>Terakhir diambil</h3><div id="aioHistList"></div>
+        </section>
+        <section class="glass-card aio-card">
+          <h3>Cara pakai</h3>
+          <ol class="aio-steps"><li>Salin link dari aplikasinya</li><li>Tekan Tempel, lalu Ambil Media</li><li>Pilih format, lalu Unduh</li></ol>
+        </section>
+      </div>
+
       <div id="pageRedeem" class="app-page hidden">
         <div class="redeem-grid">
           <section class="glass-card redeem-card">
@@ -919,5 +955,7 @@
 
   <script src="/app.js"></script>
   <script src="/anim.js"></script>
+  <script src="/icons.js"></script>
+  <script src="/aio.js"></script>
 </body>
 </html>
