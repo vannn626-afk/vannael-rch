@@ -2919,31 +2919,136 @@ input::placeholder,textarea::placeholder{color:#8f8e89}
 .tw-c.caret::after{content:"";position:absolute;right:-3px;top:.1em;bottom:.1em;width:2px;background:currentColor}
 .modal-card input{width:100%;background:rgba(255,255,255,.07)!important;color:#f4f3f0;border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:12px 14px;font:inherit}
 
-/* === LIQUID GLASS === */
-.glass-card,.navbar{
- background-color:rgba(20,22,24,.26)!important;
- background-image:
-  radial-gradient(260px circle at var(--mx,18%) var(--my,0%),rgba(255,255,255,.17),transparent 70%),
-  linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.10))!important;
- -webkit-backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
- backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
- border:1px solid rgba(255,255,255,.16)!important;
- box-shadow:
-  inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.55),
-  inset -1.5px -1.5px 1px -0.5px rgba(255,255,255,.28),
-  inset 0 0 22px rgba(255,255,255,.09),
-  0 18px 44px rgba(0,0,0,.38)!important;
-}
-.modal-card{-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);background:rgba(18,18,20,.72)!important}
-.stat-tile,.admin-tab:not(.active),.q-pill:not(.active),.btn-outline,.btn-ghost-sm,.status-pill,.input-wrap input,.emoji-grid button:not(.selected){
- box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.2),inset 0 0 12px rgba(255,255,255,.06)!important}
-.btn-dark,.admin-tab.active{box-shadow:inset 0 -3px 8px rgba(0,0,0,.18),inset 0 2px 2px #fff,0 8px 24px rgba(255,255,255,.16)!important}
-.glass-card,.btn-dark,.btn-outline{transition:scale .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
-.btn-dark:active,.btn-outline:active{scale:.95}
-/* bias kaca di navbar (Chrome) */
-html.lg-refract .navbar{backdrop-filter:url(#lg-bias) blur(5px) saturate(190%)}
-
 /* === BACKGROUND STABIL: tinggi tetap walau address bar muncul/hilang === */
 html{background:#171717}
 body{background:transparent!important}
 .bg-stage{top:0;left:0;right:0;bottom:auto;height:100vh;height:100lvh}
+
+/* === UI iOS 26: LIQUID GLASS (blur hanya di lapisan melayang, biar ringan) === */
+:root{--font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","DM Sans",sans-serif;--rim:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.08),inset -1px 0 0 rgba(255,255,255,.08)}
+h1,h2,h3{letter-spacing:-.025em}
+.eyebrow-pill,.micro-eyebrow,.quota-label,th{letter-spacing:0!important;text-transform:none!important}
+.glass-card{border:0!important;border-radius:30px!important;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(255,255,255,.07)),rgba(18,18,20,.50)!important;box-shadow:var(--rim),0 10px 30px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.navbar,.q-dock,.mobile-drawer,.modal-card{border:0!important;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(22,22,24,.55)!important;box-shadow:var(--rim),0 12px 34px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.mobile-drawer,.modal-card{background-color:rgba(22,22,24,.86)!important;border-radius:32px!important}
+button,.btn,a.btn-dark,a.btn-outline,.channel-cta-chip{border-radius:999px!important;min-height:44px;transition:scale .22s cubic-bezier(.34,1.56,.64,1),background-color .2s}
+button:active,.btn:active,a.glass-card:active{scale:.95}
+.faq-item button,.copy-mini,.tbl-btn{min-height:36px}
+.faq-item button{border-radius:22px!important}
+input,textarea{font-size:16px!important;border-radius:18px!important}
+.stat-tile,.table-wrap,.admin-redeem-form{border-radius:22px!important;box-shadow:var(--rim)!important}
+.meter-fill{background:#f4f3f0!important}
+.channel-svg-box{display:grid;place-items:center;flex-shrink:0;border-radius:16px}
+/* dock bawah */
+.q-dock{position:fixed!important;z-index:40;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex!important;flex-wrap:nowrap;gap:4px;margin:0!important;padding:6px!important;border-radius:999px;width:max-content;max-width:calc(100% - 24px);overflow:visible}
+.q-dock.hidden{display:none!important}
+.q-dock .q-pill{position:relative;z-index:1;min-width:92px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 14px;font-size:12px;border:0!important;background:transparent!important;color:#f4f3f0!important;box-shadow:none!important}
+.q-dock .q-pill.hidden{display:none}
+.q-dock .q-pill svg{width:20px;height:20px}
+.q-blob{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;background:rgba(255,255,255,.2);box-shadow:var(--rim);transition:translate .45s cubic-bezier(.34,1.35,.64,1),width .3s}
+body.has-dock{padding-bottom:96px}
+.channel-banner .channel-svg-box{display:grid!important;place-items:center!important;padding:0!important}
+
+/* === LAYOUT iOS 26 === */
+@media (max-width:700px){
+/* dashboard: judul besar tanpa kartu */
+.welcome-copy{background:none!important;box-shadow:none!important;padding:8px 6px 0!important}
+.welcome-copy h1{font-size:44px;line-height:1.05;margin:10px 0 6px}
+.welcome-bar{display:flex!important;flex-direction:column;gap:14px}
+/* widget kuota */
+.quota-card{padding:22px!important;border-radius:36px!important}
+.quota-num-row{flex-direction:column;align-items:flex-start!important}
+#quotaValue{font-size:76px;line-height:1;font-weight:700;letter-spacing:-.05em}
+.meter-track{height:14px!important;border-radius:99px}
+/* banner jadi baris ringkas */
+.channel-banner{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:14px!important;margin-block:14px}
+.channel-banner-left{flex:1;min-width:0;align-items:center!important}
+.channel-banner-left div span{display:none}
+.channel-banner strong{font-size:14px}
+.channel-cta-chip{width:auto!important;flex:none;padding:0 16px!important}
+.channel-cta-chip svg{display:none}
+/* emoji bulat ala control center */
+.emoji-grid{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:12px!important}
+.emoji-grid button{aspect-ratio:1;width:100%;height:auto!important;border-radius:50%!important;font-size:30px!important}
+#reactSubmit{min-height:60px;font-size:17px}
+/* beranda */
+.hero-content{text-align:center;align-items:center}
+.hero-content .eyebrow-row{justify-content:center}
+.eyebrow-line{display:none}
+h1.hero-title{font-size:68px!important;line-height:1;text-align:center;align-items:center}
+.hero-title>span{display:block}
+.feature-strip{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.feature-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between;gap:28px!important;min-height:180px;padding:18px!important}
+.feature-card p{font-size:13px}
+.feature-card:first-child,.feature-card:last-child{background-color:rgba(255,255,255,.12)!important}
+/* daftar menyatu ala Settings */
+.faq-list,.steps-grid{display:block!important;border-radius:30px;background:rgba(18,18,20,.55);box-shadow:var(--rim);overflow:hidden}
+.faq-list>.glass-card,.steps-grid>.glass-card{margin:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.faq-list>.glass-card+.glass-card,.steps-grid>.glass-card+.glass-card{border-top:1px solid rgba(255,255,255,.12)!important}
+.section-intro{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-inline:6px!important}
+.section-intro h2{font-size:32px}
+/* admin: 3 widget sebaris */
+.admin-stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.stat-tile{padding:14px 10px!important;min-width:0}
+.stat-label{font-size:11px!important;letter-spacing:0!important;text-transform:none!important}
+/* popup & menu jadi bottom sheet */
+.modal-card{position:fixed!important;left:8px;right:8px;bottom:8px;width:auto!important;max-width:none!important;max-height:85dvh;overflow:auto;margin:0!important;animation:sheet .45s cubic-bezier(.32,1.2,.55,1)}
+}
+@keyframes sheet{from{translate:0 100%}}
+.welcome-bar{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* === WORKSPACE monokrom === */
+#appView{max-width:520px;margin-inline:auto}
+#appView .welcome-copy .eyebrow-pill,#appView .welcome-sub,#appView .micro-eyebrow,#appView .step-badge,#appView .fine-note,#appView .quota-top,#appView .composer-card>.card-head,#appView .custom-emoji-label{display:none!important}
+#appView .welcome-bar{display:block!important}
+#appView .welcome-copy{padding:4px 6px 14px!important;background:none!important;box-shadow:none!important}
+#appView .welcome-copy h1{font-size:34px;margin:6px 0 0}
+#appView .quota-card{padding:18px 20px!important;margin-bottom:12px}
+#appView .quota-num-row{flex-direction:row!important;align-items:baseline!important;justify-content:space-between}
+#appView #quotaValue{font-size:38px}
+#appView #quotaBreakdown{margin:2px 0 12px;font-size:13px}
+#appView .meter-track{height:6px!important}
+#appView .composer-card{padding:0!important;overflow:hidden}
+#appView #reactForm .field{margin:0;padding:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+#appView #emojiRow{grid-template-columns:repeat(6,1fr)!important;gap:8px!important}
+#appView #emojiRow button{min-height:0;padding:0;font-size:22px!important;border:0!important;box-shadow:none!important}
+#appView #emojiRow button.selected{background:#f4f3f0!important}
+#appView .custom-emoji-row{margin-top:12px}
+#appView .emoji-custom-input{width:100%}
+#appView #reactMessage{margin:14px 14px 0}
+#appView #reactSubmit{margin:14px;width:calc(100% - 28px)}
+#appView .status-card,#appView .history-card{padding:18px!important;margin-top:12px}
+#appView .status-head{display:none}
+#appView .history-card h2{font-size:18px}
+#appView .channel-banner{margin:12px 0 0!important}
+
+/* === FULL LIQUID GLASS + layout widget === */
+#appView .glass-card,.feature-card,.cta-banner,.auth-card,.faq-list,.steps-grid,.footer-inner{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 40%,rgba(255,255,255,.02) 65%,rgba(255,255,255,.10))!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important;box-shadow:inset 0 0 18px rgba(255,255,255,.07),0 12px 32px rgba(0,0,0,.3)!important}
+#appView .glass-card,.feature-card{position:relative}
+#appView .glass-card::before,.feature-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.06) 30%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#appView .welcome-copy{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;background:none!important}
+#appView .welcome-copy::before{display:none}
+#appView .welcome-bar{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+#appView .welcome-copy{grid-column:1/-1;padding-bottom:0!important}
+#appView .quota-card,#appView .channel-banner{min-width:0;min-height:170px;margin:0!important;padding:16px!important;border-radius:34px!important;display:flex!important;flex-direction:column!important;justify-content:space-between;align-items:stretch!important}
+#appView .quota-num-row{flex-direction:column!important;align-items:flex-start!important}
+#appView #quotaValue{font-size:52px;line-height:1}
+#appView #quotaBreakdown{font-size:11px;margin:4px 0}
+#appView .channel-banner-left{flex-direction:column!important;align-items:flex-start!important}
+#appView .channel-banner .channel-svg-box{width:44px;height:44px;border-radius:50%}
+#appView .channel-cta-chip{width:100%!important;justify-content:center;background:rgba(255,255,255,.16)!important;box-shadow:var(--rim)}
+#appView .composer-card{overflow:visible;margin-top:12px;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+#appView .composer-card::before{display:none}
+#appView #reactForm .field{border:0;margin-bottom:12px;border-radius:32px;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:var(--rim),inset 0 0 18px rgba(255,255,255,.06)}
+#appView #reactMessage{margin:0 0 12px}
+#appView #reactSubmit{width:100%;margin:0;min-height:60px;background:rgba(244,243,240,.9)!important}
+
+/* === DOCK v2 === */
+.q-dock{position:fixed!important;top:auto!important;transform:none!important;animation:none!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;padding:6px!important;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.05)),rgba(14,14,16,.5)!important;box-shadow:var(--rim),inset 0 0 16px rgba(255,255,255,.08),0 16px 40px rgba(0,0,0,.55)!important;transition:scale .35s cubic-bezier(.34,1.6,.64,1)}
+.q-dock.drag{scale:1.04}
+.q-dock .q-pill{min-height:56px;min-width:96px;scale:1!important;opacity:.62;transition:opacity .2s}
+.q-dock .q-pill.active,.q-dock .q-pill.hover{opacity:1}
+.q-dock .q-pill svg{transition:scale .35s cubic-bezier(.34,1.8,.64,1)}
+.q-dock .q-pill.hover svg{scale:1.3}
+.q-blob{pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;transition:translate .5s cubic-bezier(.34,1.5,.64,1),width .3s,scale .35s cubic-bezier(.34,1.8,.64,1)!important}
+.q-dock.drag .q-blob{scale:1.12 1.22;transition:scale .25s cubic-bezier(.34,1.8,.64,1),translate .08s linear!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 14px rgba(255,255,255,.3),0 6px 20px rgba(0,0,0,.35)}
