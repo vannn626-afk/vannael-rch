@@ -126,6 +126,36 @@
     return { list, meta };
   }
 
+  async function grab(a) {
+    if (a.dataset.busy) return;
+    a.dataset.busy = '1';
+    const card = a.closest('.aio-card');
+    card.querySelector('.aio-err')?.remove();
+    a.textContent = '...';
+    try {
+      const r = await fetch(a.href);
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Server error ' + r.status);
+      const total = +r.headers.get('content-length'), reader = r.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        got += value.length;
+        a.textContent = total ? Math.round(got / total * 100) + '%' : (got / 1048576).toFixed(1) + ' MB';
+      }
+      const file = el('a');
+      file.href = URL.createObjectURL(new Blob(parts, { type: r.headers.get('content-type') }));
+      file.download = r.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1] || 'VannaelAIO';
+      file.click();
+      setTimeout(() => URL.revokeObjectURL(file.href), 60000);
+      a.textContent = 'Selesai';
+    } catch (err) {
+      a.textContent = 'Ulangi';
+      card.append(el('p', 'aio-sub aio-err', err.message));
+    }
+    delete a.dataset.busy;
+  }
   function drawList(box) {
     box.textContent = '';
     items.filter(i => filter === 'Semua' || i.kind === filter).forEach((i, n) => {
@@ -138,7 +168,8 @@
       const get = el('a', 'aio-mini solid', 'Unduh');
       const locked = i.url.startsWith('https://www.omdown.site/api/media/stream');
       get.href = locked ? '/api/aio?' + new URLSearchParams({ src: query.url, platform: query.platform, path: i.path }) : i.url;
-      get.target = '_blank'; get.rel = 'noopener noreferrer'; get.download = '';
+      get.target = '_blank';
+      if (locked) get.onclick = e => { e.preventDefault(); grab(get); }; get.rel = 'noopener noreferrer'; get.download = '';
       row.append(info, ...(locked ? [get] : [copy, get]));
       box.append(row);
     });
