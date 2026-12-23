@@ -152,7 +152,13 @@
       a.textContent = 'Selesai';
     } catch (err) {
       a.textContent = 'Ulangi';
-      card.append(el('p', 'aio-sub aio-err', err.message));
+      const box = el('div', 'aio-err'), alt = el('a', 'aio-mini', 'Unduh lewat omdown.site');
+      alt.href = 'https://www.omdown.site/id';
+      alt.target = '_blank';
+      alt.rel = 'noopener noreferrer';
+      alt.onclick = () => navigator.clipboard?.writeText(query.url).catch(() => {});
+      box.append(el('p', 'aio-sub', err.message), alt, el('p', 'aio-sub', 'Link kamu otomatis disalin, tinggal tempel di sana.'));
+      card.append(box);
     }
     delete a.dataset.busy;
   }
