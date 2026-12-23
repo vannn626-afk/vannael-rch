@@ -74,22 +74,70 @@
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 })();
 
-/* liquid glass: kilau ikut sentuhan + bias navbar */
+/* dock bawah ala iOS */
 (() => {
-  let last;
-  const move = e => {
-    const el = e.target.closest?.('.glass-card,.navbar');
-    if (last && last !== el) { last.style.removeProperty('--mx'); last.style.removeProperty('--my'); }
-    last = el;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  };
-  addEventListener('pointermove', move, { passive: true });
-  addEventListener('pointerdown', move, { passive: true });
-  if (window.chrome) {
-    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-bias" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="1" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="s"/><feDisplacementMap in="SourceGraphic" in2="s" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
-    document.documentElement.classList.add('lg-refract');
+  const dock = document.getElementById('quickNavPills');
+  const app = document.getElementById('appView');
+  if (!dock || !app) return;
+  const blob = document.createElement('span');
+  blob.className = 'q-blob';
+  dock.classList.add('q-dock');
+  dock.prepend(blob);
+  document.body.append(dock);
+  function sync() {
+    const off = app.classList.contains('hidden');
+    dock.classList.toggle('hidden', off);
+    document.body.classList.toggle('has-dock', !off);
+    const on = dock.querySelector('.q-pill.active');
+    if (off || !on) return;
+    blob.style.width = on.offsetWidth + 'px';
+    blob.style.translate = on.offsetLeft + 'px 0';
   }
+  new MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ['class'] });
+  dock.querySelectorAll('.q-pill').forEach(b => {
+    new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['class'] });
+    b.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+  });
+  addEventListener('resize', sync);
+  sync();
+})();
+
+
+/* dock: tahan lalu geser gelembungnya */
+(() => {
+  const dock = document.getElementById('quickNavPills');
+  const blob = dock?.querySelector('.q-blob');
+  if (!blob) return;
+  let target = null, down = false;
+  const pills = () => [...dock.querySelectorAll('.q-pill:not(.hidden)')];
+  function follow(e) {
+    const r = dock.getBoundingClientRect(), k = r.width / dock.offsetWidth;
+    const x = (e.clientX - r.left) / k, list = pills();
+    target = list.reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - x) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - x) ? b : a);
+    const max = list.at(-1).offsetLeft, min = list[0].offsetLeft;
+    blob.style.translate = Math.min(max, Math.max(min, x - blob.offsetWidth / 2)) + 'px 0';
+    list.forEach(p => p.classList.toggle('hover', p === target));
+  }
+  function end(commit) {
+    if (!down) return;
+    down = false;
+    dock.classList.remove('drag');
+    pills().forEach(p => p.classList.remove('hover'));
+    const to = commit ? target : dock.querySelector('.q-pill.active');
+    if (!to) return;
+    blob.style.width = to.offsetWidth + 'px';
+    blob.style.translate = to.offsetLeft + 'px 0';
+    if (commit) { to.click(); navigator.vibrate?.(8); }
+  }
+  dock.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    down = true;
+    dock.setPointerCapture(e.pointerId);
+    dock.classList.add('drag');
+    follow(e);
+  });
+  dock.addEventListener('pointermove', e => down && follow(e));
+  dock.addEventListener('pointerup', () => end(true));
+  dock.addEventListener('pointercancel', () => end(false));
+  dock.addEventListener('contextmenu', e => e.preventDefault());
 })();
