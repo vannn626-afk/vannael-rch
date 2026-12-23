@@ -121,7 +121,7 @@ a {
   position: absolute;
   inset: 0;
   background-color: #d9a77e;
-  background-image: url('/bg-sunset.jpg');
+  background-image: url('/bg-react-channel.jpg');
   background-size: cover;
   background-position: center 62%;
   background-repeat: no-repeat;
@@ -2361,7 +2361,7 @@ tr:last-child td { border-bottom: 0; }
 
 
 /* ==========================================================================
-   V3 ADDITIONS: ADMIN CHANNEL, QUICK NAV, REDEEM PAGE, SHOP PAGE, ADMIN TABS
+   V3 ADDITIONS: ADMIN CHANNEL, QUICK NAV, REDEEM PAGE, ADMIN TABS
    ========================================================================== */
 .nav-link {
   border: 0;
@@ -2611,246 +2611,6 @@ tr:last-child td { border-bottom: 0; }
 }
 
 /* ==========================================================================
-   SHOP PAGE
-   ========================================================================== */
-.shop-header-card {
-  padding: 26px 28px;
-  margin-bottom: 18px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.shop-header-card h2 {
-  margin: 10px 0 6px;
-  font-family: var(--font-display);
-  font-size: clamp(22px, 3.2vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.shop-header-card p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-2);
-  max-width: 560px;
-}
-
-.shop-trust-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.shop-trust-pills span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 7px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(22, 163, 74, 0.12);
-  color: #15803d;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.shop-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.pkg-card {
-  position: relative;
-  padding: 24px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  background: var(--glass-bg-strong);
-}
-
-.pkg-card.featured {
-  border: 1.5px solid var(--accent);
-  box-shadow: 0 20px 44px -16px rgba(200, 75, 49, 0.34), inset 0 1px 0 #ffffff;
-}
-
-.pkg-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--glass-shadow-hover);
-}
-
-.pkg-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pkg-name {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.pkg-badge {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(28, 22, 20, 0.08);
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.pkg-card.featured .pkg-badge {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.pkg-tokens {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  margin: 12px 0 4px;
-}
-
-.pkg-tokens strong {
-  font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.pkg-tokens span {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.pkg-price {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-
-.pkg-desc {
-  margin: 0;
-  font-size: 12.8px;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-
-.orders-history-card {
-  padding: 24px 26px;
-}
-
-/* Checkout Modal Extras */
-.order-summary-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(28, 22, 20, 0.055);
-  margin-bottom: 16px;
-}
-
-.order-summary-box strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 15px;
-}
-
-.order-summary-box span {
-  font-size: 12.5px;
-  color: var(--ink-2);
-}
-
-.order-summary-price {
-  font-size: 18px !important;
-  color: var(--accent);
-}
-
-.plain-input,
-.readonly-input,
-#bonusInput {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  border: 1.5px solid rgba(28, 22, 20, 0.13);
-  background: #ffffff;
-  font-size: 15px;
-  outline: none;
-}
-
-.plain-input:focus,
-#bonusInput:focus {
-  border-color: var(--ink);
-}
-
-.readonly-input {
-  background: rgba(28, 22, 20, 0.06);
-  color: var(--ink-2);
-  font-weight: 700;
-}
-
-.order-id-box {
-  text-align: center;
-  padding: 20px 16px;
-  border-radius: 16px;
-  background: rgba(22, 163, 74, 0.1);
-  border: 1px dashed rgba(22, 163, 74, 0.45);
-  margin-bottom: 18px;
-}
-
-.order-id-box span {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #15803d;
-}
-
-.order-id-box strong {
-  display: block;
-  margin: 6px 0;
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: var(--ink);
-}
-
-.order-id-box small {
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-.btn-wa {
-  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-  color: #ffffff;
-  box-shadow: 0 12px 26px -8px rgba(21, 128, 61, 0.55);
-}
-
-.btn-wa:hover {
-  background: linear-gradient(180deg, #16a34a 0%, #166534 100%);
-  transform: translateY(-2px);
-}
-
-.pill.pending {
-  background: rgba(217, 119, 6, 0.15);
-  color: #b45309;
-}
-
-/* ==========================================================================
    ADMIN TABS & REDEEM CREATOR
    ========================================================================== */
 .admin-stats {
@@ -2965,8 +2725,7 @@ tr:last-child td { border-bottom: 0; }
 }
 
 @media (max-width: 1024px) {
-  .redeem-grid,
-  .shop-grid {
+  .redeem-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .admin-stats {
@@ -2984,9 +2743,7 @@ tr:last-child td { border-bottom: 0; }
     width: 100%;
     justify-content: center;
   }
-  .redeem-card,
-  .shop-header-card,
-  .orders-history-card {
+  .redeem-card {
     padding: 20px 16px;
     border-radius: 20px;
   }
@@ -2997,3 +2754,55 @@ tr:last-child td { border-bottom: 0; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* REACT CHANNEL — MONOCHROME FIELD / FROSTED GLASS REDESIGN */
+:root {
+  --bg-fallback:#171717; --ink:#f4f3f0; --ink-2:#d0cfca;
+  --ink-muted:#aaa9a3; --ink-faint:#85847f; --accent:#e8e6df;
+  --accent-soft:rgba(255,255,255,.12); --amber:#d8d5cc;
+  --glass-bg:rgba(20,20,20,.46); --glass-bg-strong:rgba(20,20,20,.68);
+  --glass-border:rgba(255,255,255,.20);
+  --glass-shadow:0 18px 55px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.13);
+  --glass-shadow-hover:0 24px 65px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18);
+  --dark-pill:#f1f0eb; --dark-pill-top:#fff;
+  --font-display:"Playfair Display",Georgia,serif;
+  --font-sans:"DM Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body{color:var(--ink);background:#171717;font-family:var(--font-sans)}
+.bg-photo{background-color:#171717;background-image:url('/bg-react-channel.jpg');background-size:cover;background-position:center 56%;filter:grayscale(1) contrast(1.04)}
+.bg-scrim{background:linear-gradient(180deg,rgba(8,8,8,.53) 0%,rgba(8,8,8,.35) 35%,rgba(8,8,8,.66) 100%),linear-gradient(90deg,rgba(0,0,0,.24),transparent 58%,rgba(0,0,0,.16))}
+.navbar,.glass-card,.modal-card,.auth-card,.faq-item,.feature-card,.stat-card,.welcome-bar,.workspace-panel,.history-card,.admin-card{
+ color:var(--ink);background:rgba(20,20,20,.48);border-color:rgba(255,255,255,.19);
+ box-shadow:var(--glass-shadow);backdrop-filter:blur(18px) saturate(115%);-webkit-backdrop-filter:blur(18px) saturate(115%)
+}
+.navbar.scrolled{background:rgba(15,15,15,.76)}
+.brand,.brand-sub,.nav-link,.nav-link.active{color:#f4f3ef}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.11)}
+.status-pill,.user-chip,.eyebrow-pill,.q-pill,.btn-channel-pill{color:#f4f3ef;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18)}
+.status-dot{background:#d9e8d6;box-shadow:0 0 0 4px rgba(217,232,214,.12)}
+.btn-dark{color:#171717;background:#f0efeb;border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 24px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.8)}
+.btn-dark:hover{background:#fff}
+.btn-outline,.btn-ghost-link,.btn-icon-pill{color:#f3f2ee;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.07)}
+.hero-title{color:#f5f4f0;letter-spacing:-.055em;text-shadow:0 8px 36px rgba(0,0,0,.35)}
+.hero-solid{font-family:var(--font-sans);font-weight:600}
+.hero-italic-row{margin-top:-.08em}
+.hero-italic-row em{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-style:italic;letter-spacing:-.045em}
+.hero-muted,.hero-bold{color:rgba(245,244,240,.88)}
+.hero-subtitle,.section-subtitle,.eyebrow-line{color:rgba(245,244,240,.76)}
+h1,h2,h3,.section-title{text-wrap:balance}
+.glass-card:hover,.feature-card:hover,.faq-item:hover{border-color:rgba(255,255,255,.30);box-shadow:var(--glass-shadow-hover);transform:translateY(-2px)}
+input,textarea,select{color:#f5f4f0!important;background:rgba(0,0,0,.24)!important;border-color:rgba(255,255,255,.20)!important}
+input::placeholder,textarea::placeholder{color:rgba(240,239,234,.48)!important}
+label,.field-label,.muted,.text-muted{color:var(--ink-muted)}
+table th{color:#d8d7d1} table td{color:#f0efeb;border-color:rgba(255,255,255,.10)}
+hr,.divider{border-color:rgba(255,255,255,.15)}
+footer{color:rgba(245,244,240,.68)}
+.modal-backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(8px)}
+.modal-card{background:rgba(22,22,22,.90)}
+@media(max-width:700px){
+ .bg-photo{background-position:52% center}
+ .bg-scrim{background:linear-gradient(180deg,rgba(8,8,8,.52),rgba(8,8,8,.43) 42%,rgba(8,8,8,.72))}
+ .navbar{background:rgba(18,18,18,.64)}
+}
+@media(prefers-reduced-motion:reduce){.glass-card:hover,.feature-card:hover,.faq-item:hover{transform:none}}
