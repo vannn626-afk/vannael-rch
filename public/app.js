@@ -7,22 +7,13 @@
   const WA_LINK_RE = /^https?:\/\/(?:www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]+\/\d+\/?$/i;
   const ADMIN_WA_NUMBER = '6283818597706';
 
-  const DEFAULT_PACKAGES = [
-    { id: 'starter', name: 'Starter Pack', tokens: 50, price: 3000, badge: 'Paling Laris', desc: 'Cocok buat coba-coba & boost postingan harian.' },
-    { id: 'boost', name: 'Boost Pack', tokens: 120, price: 6000, badge: 'Hemat 17%', desc: 'Lebih lega buat kamu yang aktif update channel.' },
-    { id: 'pro', name: 'Pro Pack', tokens: 300, price: 12000, badge: 'Hemat 33%', desc: 'Pilihan favorit kreator channel berkembang.' },
-    { id: 'sultan', name: 'Sultan Pack', tokens: 750, price: 25000, badge: 'Hemat 44%', desc: 'Stok token melimpah tanpa khawatir cepat habis.' },
-    { id: 'vip', name: 'VIP Pack', tokens: 2000, price: 55000, badge: 'Super Hemat', desc: 'Paket terbesar dengan harga per token termurah.' }
-  ];
 
   let authMode = 'login';
   let me = null;
   let activePage = 'workspace';
   let activeAdminTab = 'users';
   let adminUsersCache = [];
-  let shopPackages = DEFAULT_PACKAGES;
   let activeLimitUser = null;
-  let selectedPackage = null;
 
   /* ========================================================================
      HELPERS
@@ -50,9 +41,6 @@
     }[c]));
   }
 
-  function formatRp(n) {
-    return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-  }
 
   function formatDateTime(iso) {
     if (!iso) return 'Tanpa batas';
@@ -74,22 +62,6 @@
     }
   }
 
-  function buildWaOrderUrl(ord) {
-    const lines = [
-      'Halo Admin Vannael RCH!',
-      'Saya ingin konfirmasi pesanan Token Limit:',
-      '',
-      `• ID Pesanan: ${ord.order_code}`,
-      `• Username Akun: @${ord.username}`,
-      `• Nama Pembeli: ${ord.buyer_name}`,
-      `• Paket: ${ord.package_name} (${ord.tokens} Token)`,
-      `• Total Harga: ${formatRp(ord.price)}`,
-      `• Metode Bayar: ${ord.payment_method || 'QRIS'}`,
-    ];
-    if (ord.note) lines.push(`• Catatan: ${ord.note}`);
-    lines.push('', 'Mohon diproses ya min, terima kasih!');
-    return `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-  }
 
   function showToast(text, type = 'info') {
     const stack = $('#toastStack');
@@ -184,7 +156,6 @@
 
     $('#pageWorkspace').classList.toggle('hidden', page !== 'workspace');
     $('#pageRedeem').classList.toggle('hidden', page !== 'redeem');
-    $('#pageShop').classList.toggle('hidden', page !== 'shop');
     $('#pageAdmin').classList.toggle('hidden', page !== 'admin');
 
     $$('[data-page]').forEach((el) => {
@@ -195,9 +166,6 @@
       loadHistory();
     } else if (page === 'redeem') {
       loadRedeemHistory();
-    } else if (page === 'shop') {
-      renderShopPackages();
-      loadUserOrders();
     } else if (page === 'admin') {
       loadAdminAll();
     }
@@ -231,7 +199,6 @@
 
     renderQuota(me.quota);
     switchAppPage('workspace');
-    if (isAdmin) loadAdminStatsBadge();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -351,8 +318,8 @@
       ? 'Buat akun baru<br><em class="hero-muted">dalam sekejap.</em>'
       : 'Selamat datang<br><em class="hero-muted">kembali.</em>';
     $('#authSubheading').textContent = isReg
-      ? 'Daftar gratis untuk langsung menikmati kuota harian reaction WhatsApp Channel, kode redeem, dan shop token.'
-      : 'Masuk ke akunmu untuk mengirim reaction WhatsApp Channel, tukar kode redeem, dan pesan token limit.';
+      ? 'Daftar gratis untuk menikmati kuota harian reaction WhatsApp Channel dan fitur kode redeem.'
+      : 'Masuk ke akunmu untuk mengirim reaction WhatsApp Channel dan mengelola kode redeem.';
 
     $('#authPassword').setAttribute('autocomplete', isReg ? 'new-password' : 'current-password');
     $('#usernameHint').classList.toggle('hidden', !isReg);
@@ -724,199 +691,19 @@
   });
 
   /* ========================================================================
-     SHOP PAGE (USER)
-     ======================================================================== */
-  function renderShopPackages() {
-    const grid = $('#shopPackagesGrid');
-    grid.innerHTML = shopPackages
-      .map((pkg, idx) => `
-        <article class="glass-card pkg-card ${idx === 0 ? 'featured' : ''}">
-          <div>
-            <div class="pkg-top">
-              <span class="pkg-name">${esc(pkg.name)}</span>
-              <span class="pkg-badge">${esc(pkg.badge)}</span>
-            </div>
-            <div class="pkg-tokens">
-              <strong>${esc(pkg.tokens)}</strong>
-              <span>Token Limit</span>
-            </div>
-            <div class="pkg-price">${esc(formatRp(pkg.price))}</div>
-            <p class="pkg-desc">${esc(pkg.desc)}</p>
-          </div>
-          <button type="button" class="btn-pill ${idx === 0 ? 'btn-dark' : 'btn-outline'} wide" data-buy-pkg="${esc(pkg.id)}">
-            <span>Pesan Paket Ini</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-        </article>`)
-      .join('');
-
-    $$('[data-buy-pkg]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const pkg = shopPackages.find((p) => p.id === btn.dataset.buyPkg);
-        if (pkg) openShopModal(pkg);
-      });
-    });
-  }
-
-  function openShopModal(pkg) {
-    selectedPackage = pkg;
-    $('#shopModalEyebrow').textContent = 'PESAN TOKEN LIMIT';
-    $('#shopModalTitle').textContent = 'Isi Format Pesanan';
-    $('#checkoutPkgName').textContent = pkg.name;
-    $('#checkoutPkgTokens').textContent = `${pkg.tokens} Token Limit Permanen`;
-    $('#checkoutPkgPrice').textContent = formatRp(pkg.price);
-    $('#orderUsernameDisplay').value = `@${me.username}`;
-    $('#orderBuyerName').value = '';
-    $('#orderNote').value = '';
-    setAlert($('#shopOrderAlert'), '');
-    $('#shopStepForm').classList.remove('hidden');
-    $('#shopStepSuccess').classList.add('hidden');
-    $('#shopModal').classList.remove('hidden');
-    setTimeout(() => $('#orderBuyerName').focus(), 100);
-  }
-
-  function closeShopModal() {
-    $('#shopModal').classList.add('hidden');
-    selectedPackage = null;
-  }
-
-  $('#shopModalClose').onclick = closeShopModal;
-  $('#shopCancelBtn').onclick = closeShopModal;
-  $('#shopDoneBtn').onclick = closeShopModal;
-  $('#shopModal').addEventListener('click', (e) => {
-    if (e.target === $('#shopModal')) closeShopModal();
-  });
-
-  $('#shopOrderForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!selectedPackage) return;
-    const buyerName = String($('#orderBuyerName').value || '').trim();
-    const paymentMethod = String($('#orderPaymentMethod').value || 'QRIS');
-    const note = String($('#orderNote').value || '').trim();
-
-    if (buyerName.length < 2) {
-      setAlert($('#shopOrderAlert'), 'Masukkan nama pembeli minimal 2 karakter.');
-      return;
-    }
-
-    const btn = $('#shopSubmitBtn');
-    setAlert($('#shopOrderAlert'), '');
-    setBtnLoading(btn, true, 'Membuat ID…', 'Buat ID Pesanan');
-    try {
-      const data = await api('/api/shop', {
-        method: 'POST',
-        body: JSON.stringify({
-          packageId: selectedPackage.id,
-          buyerName,
-          paymentMethod,
-          note,
-        }),
-      });
-      const ord = data.order;
-      $('#shopModalEyebrow').textContent = 'PESANAN DIBUAT';
-      $('#shopModalTitle').textContent = 'Lanjutkan ke WhatsApp';
-      $('#createdOrderCode').textContent = ord.order_code;
-      $('#waCheckoutLink').href = buildWaOrderUrl(ord);
-      $('#shopStepForm').classList.add('hidden');
-      $('#shopStepSuccess').classList.remove('hidden');
-      showToast(`Pesanan ${ord.order_code} berhasil dibuat!`, 'success');
-      loadUserOrders();
-    } catch (err) {
-      setAlert($('#shopOrderAlert'), err.message, 'error');
-    } finally {
-      setBtnLoading(btn, false, '', 'Buat ID Pesanan');
-    }
-  });
-
-  async function loadUserOrders() {
-    const btn = $('#refreshUserOrders');
-    btn.classList.add('spinning');
-    renderListSkeleton($('#userOrdersList'), 2);
-    try {
-      const data = await api('/api/shop');
-      if (data.packages && data.packages.length) {
-        shopPackages = data.packages;
-        renderShopPackages();
-      }
-      const list = $('#userOrdersList');
-      if (!data.orders || !data.orders.length) {
-        list.innerHTML = '<div class="empty-state"><p>Belum ada pesanan token. Pilih paket di atas untuk mulai!</p></div>';
-        return;
-      }
-      list.innerHTML = data.orders
-        .map((ord) => {
-          const stClass = ord.status === 'completed' ? '' : ord.status === 'rejected' ? 'failed' : 'pending';
-          const stText = ord.status === 'completed' ? 'Selesai' : ord.status === 'rejected' ? 'Ditolak' : 'Menunggu';
-          const waBtn = ord.status === 'pending'
-            ? `<a class="btn-ghost-sm" href="${esc(buildWaOrderUrl(ord))}" target="_blank" rel="noopener noreferrer" style="color:#15803d">Kirim WA</a>`
-            : '';
-          return `
-            <div class="history-item">
-              <span class="history-emoji" style="color:var(--ink)">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-              </span>
-              <div class="history-detail">
-                <strong>${esc(ord.order_code)} · ${esc(ord.package_name)} (+${esc(ord.tokens)} Token)</strong>
-                <div class="history-meta">
-                  <span class="history-url">${esc(formatRp(ord.price))} · ${esc(ord.buyer_name)} · ${esc(formatDateTime(ord.created_at))}</span>
-                </div>
-              </div>
-              <div class="history-right">
-                ${waBtn}
-                <span class="pill ${stClass}">${stText}</span>
-              </div>
-            </div>`;
-        })
-        .join('');
-    } catch {
-      $('#userOrdersList').innerHTML = '<div class="empty-state"><p>Gagal memuat riwayat pesanan.</p></div>';
-    } finally {
-      btn.classList.remove('spinning');
-    }
-  }
-
-  $('#refreshUserOrders').addEventListener('click', loadUserOrders);
-
-  /* ========================================================================
-     ADMIN CONTROL ROOM (USERS + REDEEM CODES + SHOP ORDERS)
+     ADMIN CONTROL ROOM (USERS + REDEEM CODES)
      ======================================================================== */
   function switchAdminTab(tab) {
     activeAdminTab = tab;
     $$('.admin-tab').forEach((b) => b.classList.toggle('active', b.dataset.admintab === tab));
     $('#adminTabUsers').classList.toggle('hidden', tab !== 'users');
     $('#adminTabRedeem').classList.toggle('hidden', tab !== 'redeem');
-    $('#adminTabOrders').classList.toggle('hidden', tab !== 'orders');
 
     if (tab === 'users') loadAdminUsers();
     if (tab === 'redeem') loadAdminRedeemCodes();
-    if (tab === 'orders') loadAdminOrders();
   }
 
   $$('.admin-tab').forEach((btn) => btn.addEventListener('click', () => switchAdminTab(btn.dataset.admintab)));
-
-  function updatePendingBadges(count) {
-    const n = Number(count || 0);
-    $('#statPendingOrders').textContent = n;
-    const navBadge = $('#navPendingBadge');
-    const tabBadge = $('#adminOrdersBadge');
-    navBadge.textContent = n;
-    tabBadge.textContent = n;
-    navBadge.classList.toggle('hidden', n <= 0);
-    tabBadge.classList.toggle('hidden', n <= 0);
-  }
-
-  async function loadAdminStatsBadge() {
-    try {
-      const data = await api('/api/admin');
-      updatePendingBadges(data.stats?.pendingOrders || 0);
-    } catch {}
-  }
-
-  function loadAdminAll() {
-    loadAdminUsers();
-    if (activeAdminTab === 'redeem') loadAdminRedeemCodes();
-    if (activeAdminTab === 'orders') loadAdminOrders();
-  }
 
   function renderTableSkeleton(tbody, cols = 5) {
     tbody.innerHTML = Array.from({ length: 4 })
@@ -1013,7 +800,6 @@
       $('#statUsers').textContent = data.stats.users;
       $('#statReactions').textContent = data.stats.reactions;
       $('#statToday').textContent = data.stats.today;
-      updatePendingBadges(data.stats.pendingOrders || 0);
       adminUsersCache = data.usersList || [];
       renderAdminUsersRows($('#adminSearch').value);
     } catch (err) {
@@ -1026,7 +812,6 @@
   $('#refreshAdmin').addEventListener('click', () => {
     loadAdminUsers();
     if (activeAdminTab === 'redeem') loadAdminRedeemCodes();
-    if (activeAdminTab === 'orders') loadAdminOrders();
   });
   $('#adminSearch').addEventListener('input', (e) => renderAdminUsersRows(e.target.value));
 
@@ -1216,63 +1001,6 @@
       });
     } catch (err) {
       showToast(err.message || 'Gagal memuat kode redeem.', 'error');
-    }
-  }
-
-  /* --- ADMIN TAB 3: SHOP ORDERS MANAGER --- */
-  async function loadAdminOrders() {
-    renderTableSkeleton($('#adminOrdersTable'), 6);
-    try {
-      const data = await api('/api/shop?scope=admin');
-      const tbody = $('#adminOrdersTable');
-      const pendingCount = (data.orders || []).filter((o) => o.status === 'pending').length;
-      updatePendingBadges(pendingCount);
-
-      if (!data.orders || !data.orders.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:24px">Belum ada pesanan masuk dari Shop.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = data.orders
-        .map((ord) => {
-          const stClass = ord.status === 'completed' ? '' : ord.status === 'rejected' ? 'failed' : 'pending';
-          const stText = ord.status === 'completed' ? 'Selesai' : ord.status === 'rejected' ? 'Ditolak' : 'Pending';
-          const actions = ord.status === 'pending'
-            ? `<button class="tbl-btn approve" type="button" data-ord-action="approve" data-ord-id="${ord.id}">Proses (+${esc(ord.tokens)})</button>
-               <button class="tbl-btn danger" type="button" data-ord-action="reject" data-ord-id="${ord.id}">Tolak</button>`
-            : `<span style="font-size:11.5px;color:var(--ink-muted)">${esc(formatDateTime(ord.processed_at || ord.created_at))}</span>`;
-
-          return `
-            <tr>
-              <td><span class="code-badge">${esc(ord.order_code)}</span></td>
-              <td><strong>@${esc(ord.username)}</strong><br><small style="color:var(--ink-muted)">${esc(ord.buyer_name)} · ${esc(ord.payment_method)}</small></td>
-              <td>${esc(ord.package_name)}<br><small style="color:var(--ink-muted)">+${esc(ord.tokens)} Token</small></td>
-              <td><strong>${esc(formatRp(ord.price))}</strong></td>
-              <td><span class="pill ${stClass}">${stText}</span></td>
-              <td class="td-actions">${actions}</td>
-            </tr>`;
-        })
-        .join('');
-
-      $$('[data-ord-action]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          btn.disabled = true;
-          try {
-            const res = await api('/api/shop', {
-              method: 'PATCH',
-              body: JSON.stringify({ id: Number(btn.dataset.ordId), action: btn.dataset.ordAction }),
-            });
-            showToast(res.message || 'Pesanan diperbarui.', 'success');
-            loadAdminOrders();
-            loadAdminUsers();
-          } catch (err) {
-            showToast(err.message, 'error');
-            btn.disabled = false;
-          }
-        });
-      });
-    } catch (err) {
-      showToast(err.message || 'Gagal memuat daftar pesanan.', 'error');
     }
   }
 
