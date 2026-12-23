@@ -2942,3 +2942,7 @@ input::placeholder,textarea::placeholder{color:#8f8e89}
 .btn-dark:active,.btn-outline:active{scale:.95}
 /* bias kaca di navbar (Chrome) */
 html.lg-refract .navbar{backdrop-filter:url(#lg-bias) blur(5px) saturate(190%)}
+
+/* === BACKGROUND STABIL: tinggi tetap walau address bar muncul/hilang === */
+html{background:#171717}
+.bg-stage{top:0;left:0;right:0;bottom:auto;height:100vh;height:100lvh}
